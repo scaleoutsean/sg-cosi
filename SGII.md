@@ -127,26 +127,6 @@ mc cat pepsi/sgi/scans/<chain>/<scan-time>/manifest.json | jq -r '.last_committe
 
 Use that value as the StorageGRID snapshot bucket when reading the corresponding inventory. Do not infer the source bucket from the `scans/<chain>/<scan-time>/` path.
 
-### Run the guided evaluation
-
-For a small, reproducible demonstration of versioning and incremental inventory, create and use a test bucket with versioning enabled:
-
-```sh
-python3 examples/sg-inventory-evaluate.py \
-  --env-file kompromise-cosi-snapshots/.env \
-  --bucket deletion-ilm \
-  --db-bucket sgi \
-  --yes
-```
-
-The evaluator checks that the source bucket has versioning enabled, then creates two baseline objects, creates a baseline inventory, overwrites one object, deletes the other, creates a third object, and creates an incremental inventory. It then creates a second overwrite and a fourth object before creating a second incremental inventory.
-
-The default wait between mutations and each incremental snapshot is 12 minutes. SGII uses a cutoff approximately six minutes in the past, so a five-minute wait can place the mutations outside the incremental window. Use `--wait-seconds` to change this deliberately; waits shorter than 11 minutes produce a warning.
-
-Artifacts are written to a timestamped `sgi-evaluation-*` directory unless `--output-dir` is supplied. They include the manifests, raw StorageGRID `list-object-versions` results, SGII JSONL records, text reports, JSON comparison reports, and a Markdown summary table. The evaluator leaves its uniquely prefixed test objects in the source bucket so a separate StorageGRID notifications watcher can observe the same mutations. Remove that prefix only after notification and inventory inspection is complete.
-
-The evaluator is intentionally independent of a notifications watcher. Run it by itself for an inventory demonstration, or run the watcher alongside it to compare near-real-time notifications with the later point-in-time incremental reports. The comparison should account for notification timing, retries, duplicates, and the deliberate overlap between adjacent SGII windows.
-
 ### Delete a snapshot bucket
 
 SGII does not delete snapshot buckets automatically. To inspect old buckets in one chain, use `snap prune` with a committed manifest. The default is a dry run and retains the newest two snapshot buckets:
