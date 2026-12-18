@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.4] - 2026-12.18
+- Changed: 3rd party updates (Go 1.27.5 and GO-2026-7051 (golang.org/x/net@v0.64.0))
+
+## [sgii-0.1.2] - 2026-11-09
+
 ## [sgii-0.1.3] - 2026-11-12
 - Changed: 3rd party updates (Go 1.27.4)
 

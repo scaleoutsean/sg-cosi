@@ -4,6 +4,10 @@ SGII produces source-of-truth inventory records and stores them in user-configur
 
 SGII can emit query results as S3-compatible event notifications with `--format s3-event`. Snapshot scans collect only the inexpensive version-listing fields by default. Use `sgi snap --include-metadata` and/or `--include-tags` when those details are needed: user metadata requires `HeadObject`, and tags require `GetObjectTagging`, so each option adds object-level S3 requests and scan time.
 
+The current and legacy Parquet column formats are documented in
+[SGII_SCHEMA.md](SGII_SCHEMA.md). An Elasticsearch/Kibana ingestion example is
+available in [`examples/sgii_elasticsearch/`](examples/sgii_elasticsearch/).
+
 ## Tips and good practices
 
 Despite precautions taken by SGII, there may be bugs in SGII or SGII example queries, so perform basic sanity checks using simple simulations on tests buckets.
