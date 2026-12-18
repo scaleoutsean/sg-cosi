@@ -3,6 +3,9 @@
     - [How to clean up orphaned throw-away `ba-` accounts?](#how-to-clean-up-orphaned-throw-away-ba--accounts)
     - [I can't delete something](#i-cant-delete-something)
     - [Which COSI `bc-` maps to which `ba-` user on SG?](#which-cosi-bc--maps-to-which-ba--user-on-sg)
+    - [How can multiple namespaces share a COSI bucket?](#how-can-multiple-namespaces-share-a-cosi-bucket)
+    - [Why doesn't `sg-cosi` allow dynamic bucket creation?](#why-doesnt-sg-cosi-allow-dynamic-bucket-creation)
+    - [Why doesn't `sg-cosi` allow user-set bucket names on bucket snapshots?](#why-doesnt-sg-cosi-allow-user-set-bucket-names-on-bucket-snapshots)
   - [SGII (StorageGRID Incremental Inventory)](#sgii-storagegrid-incremental-inventory)
     - [What are the use cases for SGII?](#what-are-the-use-cases-for-sgii)
   - [Meta](#meta)
@@ -38,6 +41,18 @@ I0618 11:42:15.123456       1 provisioner.go:138] "Successfully granted bucket a
 k8sBucketId="bc-02d05065-5650-430e-a298-45474922448c" k8sAccessName="coke-analytics-access" 
 sgUserId="3928b720-491c-445f-8f4d-ae2cc24b9aff" sgUniqueName="ba-cb5c3aa6"
 ```
+
+### How can multiple namespaces share a COSI bucket?
+
+Use the same approach that Snapshot Leases use - tenant administrator creates a bucket and tenant users from multiple Kubernetes namespaces can access them as long as StorageGRID policy allows that.
+
+### Why doesn't `sg-cosi` allow dynamic bucket creation?
+
+`sg-cosi` won make dynamic creation of buckets possible because it does not make sense for StorageGRID. Consider Trident COSI instead.
+
+### Why doesn't `sg-cosi` allow user-set bucket names on bucket snapshots?
+
+Because users would inevitably create duplicate names or run into other, related troubles.
 
 ## SGII (StorageGRID Incremental Inventory)
 
