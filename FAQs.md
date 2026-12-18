@@ -44,15 +44,15 @@ sgUserId="3928b720-491c-445f-8f4d-ae2cc24b9aff" sgUniqueName="ba-cb5c3aa6"
 
 ### How can multiple namespaces share a COSI bucket?
 
-Use the same approach that Snapshot Leases use - tenant administrator creates a bucket and tenant users from multiple Kubernetes namespaces can access them as long as StorageGRID policy allows that.
+Use the same approach that `sg-cosi`'s Snapshot Lease uses - tenant administrator creates a bucket and tenant users from multiple Kubernetes namespaces can access them as long as StorageGRID policy allows that.
 
 ### Why doesn't `sg-cosi` allow dynamic bucket creation?
 
-`sg-cosi` won make dynamic creation of buckets possible because it does not make sense for StorageGRID. Consider Trident COSI instead.
+`sg-cosi` won't make dynamic creation of buckets possible because it does not make sense for StorageGRID. Consider Trident COSI instead.
 
 ### Why doesn't `sg-cosi` allow user-set bucket names on bucket snapshots?
 
-Because users would inevitably create duplicate names or run into other, related troubles.
+Because users would inevitably create duplicate bucket names or run into other, related troubles.
 
 ## SGII (StorageGRID Incremental Inventory)
 
